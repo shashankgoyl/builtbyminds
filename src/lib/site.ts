@@ -6,7 +6,7 @@
 export const site = {
   name: "BuiltByMinds",
   legalName: "BuiltByMinds",
-  url: "https://builtbyminds.com", // ← your real domain (no trailing slash)
+  url: "https://builtbyminds.trippycrush.com", // ← your live domain (no trailing slash)
   tagline: "We build software, websites and AI products — from scratch or from where you are.",
   description:
     "BuiltByMinds is a software studio that designs and builds custom websites, web apps, SaaS platforms, mobile apps and AI products from scratch — and upgrades, fixes and scales existing ones. Based in India, working with clients worldwide.",
