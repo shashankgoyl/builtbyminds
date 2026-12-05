@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects — add old URLs here when migrating (301 keeps SEO)
+/home        /             301
+/contact-us  /contact/     301
+/work        /services/    302
