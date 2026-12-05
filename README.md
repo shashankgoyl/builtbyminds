@@ -34,7 +34,9 @@ Add real case studies, testimonials and client logos only once you have them, wi
 
 Then add your custom domain in Pages → Custom domains.
 
-### Contact form
+### Contact form & database
+Every brief is saved to **Supabase** (project `zucjhsguvrugoysbujal`, table `public.leads`). The table and its security rules are in `supabase/migrations/`. The website can only *insert* leads; view and manage them in Supabase → Table Editor → leads (update the `status` column as you follow up).
+
 The form posts to `functions/api/contact.ts`, a Cloudflare Pages Function that emails you each brief through [Resend](https://resend.com). In Pages → Settings → Variables, set `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`. Until those are set, the form falls back to opening the visitor's email app with the brief filled in, so no lead is lost.
 
 ## What's built in for SEO / AEO / GEO

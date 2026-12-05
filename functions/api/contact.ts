@@ -25,6 +25,11 @@ type Payload = {
   consent?: { given?: boolean; at?: string; policy?: string };
 };
 
+// Public project settings. The publishable key is safe to ship: Row Level Security only lets it INSERT leads.
+// Cloudflare environment variables with the same names override these.
+const DEFAULT_SUPABASE_URL = "https://zucjhsguvrugoysbujal.supabase.co";
+const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_QSJK40GT9v3_Z1RXeV8vwA_D0lqlkwH";
+
 const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "content-type": "application/json" } });
@@ -58,12 +63,14 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   let emailed = false;
 
   // 1) Supabase
-  if (env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-    const res = await fetch(`${env.SUPABASE_URL.replace(/\/$/, "")}/rest/v1/leads`, {
+  const sbUrl = (env.SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/$/, "");
+  const sbKey = env.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY;
+  if (sbUrl && sbKey) {
+    const res = await fetch(`${sbUrl}/rest/v1/leads`, {
       method: "POST",
       headers: {
-        apikey: env.SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
+        apikey: sbKey,
+        Authorization: `Bearer ${sbKey}`,
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
